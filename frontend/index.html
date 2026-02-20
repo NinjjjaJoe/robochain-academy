@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Chain Academy - Decentralized Robotics Learning</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🤖 Robo-Chain Academy</h1>
+            <div class="nav-links">
+                <a href="#marketplace">Marketplace</a>
+                <a href="#learn">Learn</a>
+                <a href="#teach">Teach</a>
+                <a href="#certificates">Certificates</a>
+            </div>
+            <button id="connectBtn" class="btn-primary">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Decentralized Robotics<br>Learning Marketplace</h1>
+                <p class="hero-subtitle">Buy, sell, and certify robot software modules. Learn from verified instructors. Earn NFT certificates. All powered by blockchain.</p>
+                <div class="hero-buttons">
+                    <button class="btn-large btn-primary">Browse Modules</button>
+                    <button class="btn-large btn-secondary">Become Instructor</button>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalModules">0</div>
+                    <div class="stat-label">Modules Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalInstructors">0</div>
+                    <div class="stat-label">Verified Instructors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCertificates">0</div>
+                    <div class="stat-label">Certificates Issued</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Robo-Chain Academy?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>IP Licensing</h3>
+                    <p>Pay-per-use, subscription, or royalty models for software modules</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>NFT Certificates</h3>
+                    <p>Earn soulbound certificates proving your robotics competency</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>IPFS Storage</h3>
+                    <p>Large binaries and assets stored permanently on decentralized networks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Fair Revenue</h3>
+                    <p>Only 3% platform fee. Instructors keep 97% of earnings</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎒</div>
+                    <h3>Bootcamp Bundles</h3>
+                    <p>Multi-module packs as ERC-1155 NFTs with discounts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Escrow</h3>
+                    <p>Smart contract escrow protects buyers and sellers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="marketplace">Marketplace</button>
+                <button class="tab" data-tab="learning">My Learning</button>
+                <button class="tab" data-tab="teaching">Teaching</button>
+                <button class="tab" data-tab="certificates">Certificates</button>
+            </div>
+
+            <!-- Marketplace Tab -->
+            <div id="marketplace-tab" class="tab-content active">
+                <div class="marketplace-header">
+                    <h2>Browse Modules</h2>
+                    <div class="filters">
+                        <select class="filter-select">
+                            <option>All Categories</option>
+                            <option>Motion Planning</option>
+                            <option>Computer Vision</option>
+                            <option>ROS2</option>
+                            <option>Simulation</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All License Types</option>
+                            <option>One-Time</option>
+                            <option>Subscription</option>
+                            <option>Royalty</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="moduleGrid" class="module-grid">
+                    <p class="text-muted">Connect wallet to browse modules</p>
+                </div>
+            </div>
+
+            <!-- My Learning Tab -->
+            <div id="learning-tab" class="tab-content">
+                <h2>My Purchased Modules</h2>
+                <div id="myModules" class="module-grid">
+                    <p class="text-muted">Connect wallet to view your modules</p>
+                </div>
+            </div>
+
+            <!-- Teaching Tab -->
+            <div id="teaching-tab" class="tab-content">
+                <div class="teaching-section">
+                    <h2>Become an Instructor</h2>
+                    <div class="instructor-form">
+                        <input type="text" id="instructorName" placeholder="Your Name" class="input">
+                        <textarea id="instructorBio" placeholder="Bio" class="input" rows="3"></textarea>
+                        <input type="text" id="instructorExpertise" placeholder="Expertise (e.g., ROS2, Computer Vision)" class="input">
+                        <button id="registerInstructorBtn" class="btn-primary">Register as Instructor</button>
+                    </div>
+
+                    <div class="premium-section">
+                        <h3>🌟 Premium Instructor ($30/month)</h3>
+                        <ul>
+                            <li>✅ Verified badge</li>
+                            <li>✅ Higher visibility in marketplace</li>
+                            <li>✅ Analytics dashboard</li>
+                            <li>✅ Priority support</li>
+                        </ul>
+                        <button id="subscribePremiumBtn" class="btn-secondary">Subscribe Premium</button>
+                    </div>
+
+                    <div class="list-module-section">
+                        <h3>List a New Module</h3>
+                        <div class="module-form">
+                            <input type="text" id="moduleName" placeholder="Module Name" class="input">
+                            <textarea id="moduleDescription" placeholder="Description" class="input" rows="3"></textarea>
+                            <input type="text" id="moduleIPFS" placeholder="IPFS Hash (code & assets)" class="input">
+                            <select id="licenseType" class="input">
+                                <option value="0">One-Time Purchase</option>
+                                <option value="1">Monthly Subscription</option>
+                                <option value="2">Royalty-Based</option>
+                            </select>
+                            <input type="number" id="modulePrice" placeholder="Price (ETH)" step="0.001" class="input">
+                            <button id="listModuleBtn" class="btn-primary">List Module</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Tab -->
+            <div id="certificates-tab" class="tab-content">
+                <h2>My Certificates</h2>
+                <div id="certificateGrid" class="certificate-grid">
+                    <p class="text-muted">Connect wallet to view your certificates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Robo-Chain Academy</h4>
+                    <p>Decentralized robotics education powered by blockchain</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Learn</h4>
+                    <a href="#">Browse Modules</a>
+                    <a href="#">Bootcamps</a>
+                    <a href="#">Certificates</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Teach</h4>
+                    <a href="#">Become Instructor</a>
+                    <a href="#">List Module</a>
+                    <a href="#">Premium</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">Discord</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Robo-Chain Academy. Decentralized robotics learning.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
